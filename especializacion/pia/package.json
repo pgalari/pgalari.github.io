@@ -1,0 +1,12 @@
+{
+  "name": "proyecto-javascript-v1",
+  "version": "1.0.0",
+  "description": "PROYECTO JAVASCRIPT - Analizador Inteligente de Clientes V1 (Bootstrap 5.0)",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "author": "Alumno IA & Big Data",
+  "license": "MIT"
+}

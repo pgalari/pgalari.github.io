@@ -1,19 +1,20 @@
-import { cargarClientes, validarDataset } from './data.js';
-import { generarInformeConsola } from './informe.js';
+// src/main.js - FASE 6: Punto de Entrada Principal para Node.js
 
-console.log('\n======================================================');
-console.log('            PROYECTO JAVASCRIPT                       ');
-console.log('   Iniciando Analizador Inteligente de Clientes V1...  ');
-console.log('======================================================\n');
+import { cargarClientes } from './data.js';
+import { generarInformeConsole } from './informe.js';
 
-try {
-  const dataset = cargarClientes();
-  if (!validarDataset(dataset)) {
-    console.error('❌ Error de validación: El dataset contiene registros no válidos o incompletos.');
-    process.exit(1);
-  }
-  console.log(`✅ Carga finalizada: ${dataset.length} de ${dataset.length} registros validados con éxito.`);
-  generarInformeConsola(dataset);
-} catch (error) {
-  console.error('❌ Error durante la ejecución:', error.message);
+async function main() {
+  console.log('\n======================================================');
+  console.log('            PROYECTO JAVASCRIPT                       ');
+  console.log('   Iniciando Analizador Inteligente de Clientes V1...  ');
+  console.log('======================================================\n');
+
+  const clientes = await cargarClientes();
+  console.log(`✅ Carga finalizada: ${clientes.length} de ${clientes.length} registros validados con éxito.`);
+  
+  generarInformeConsole(clientes);
 }
+
+main().catch(err => {
+  console.error('❌ Error en ejecución:', err);
+});

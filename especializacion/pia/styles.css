@@ -1,52 +1,24 @@
-/* Custom Styles for PROYECTO JAVASCRIPT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
+/* styles.css */
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  color: #2b2d42;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.header-banner {
+.font-monospace {
+  font-family: SFMono-Regular, Menlop, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
+.bg-gradient-dark {
   background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
 }
 
-.card-kpi {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.tracking-tight {
+  letter-spacing: -0.025em;
 }
 
-.card-kpi:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+.table > :not(caption) > * > * {
+  padding: 0.85rem 1rem;
 }
 
-.btn-filter {
-  border-radius: 20px;
-  font-weight: 500;
-  font-size: 0.875rem;
-}
-
-.card-recommendation {
-  transition: transform 0.2s ease;
-  background-color: #ffffff;
-}
-
-.card-recommendation:hover {
-  transform: translateY(-4px);
-}
-
-.bg-primary-subtle { background-color: #e0f2fe; }
-.bg-success-subtle { background-color: #dcfce7; }
-.bg-info-subtle { background-color: #e0e7ff; }
-.bg-warning-subtle { background-color: #fef9c3; }
-.bg-danger-subtle { background-color: #fee2e2; }
-
-.table th {
-  font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-.fs-7 {
-  font-size: 0.75rem;
+.opacity-90 {
+  opacity: 0.9;
 }

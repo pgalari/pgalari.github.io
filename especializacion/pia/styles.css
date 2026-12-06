@@ -1,24 +1,33 @@
-/* styles.css */
+/* PROYECTO JAVASCRIPT V1 Custom Styles */
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #121212 !important;
 }
 
-.font-monospace {
-  font-family: SFMono-Regular, Menlop, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+.col-xl-2-4 {
+  flex: 0 0 auto;
+  width: 20%;
 }
 
-.bg-gradient-dark {
-  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+@media (max-width: 1200px) {
+  .col-xl-2-4 {
+    width: 50%;
+  }
+}
+@media (max-width: 576px) {
+  .col-xl-2-4 {
+    width: 100%;
+  }
 }
 
-.tracking-tight {
-  letter-spacing: -0.025em;
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.table > :not(caption) > * > * {
-  padding: 0.85rem 1rem;
+.card:hover {
+  border-color: #0dcaf0 !important;
 }
 
-.opacity-90 {
-  opacity: 0.9;
+.table-hover tbody tr:hover {
+  background-color: rgba(13, 202, 240, 0.15) !important;
 }

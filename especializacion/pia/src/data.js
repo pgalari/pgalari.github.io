@@ -1,431 +1,84 @@
-// src/data.js - FASE 1: Carga y Validación de Datos
+/**
+ * FASE 1: Carga y Validación de Datos
+ */
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
 
-export const CLIENTES_EMBEDDED = [
-  {
-    "id": 1,
-    "nombre": "Carlos Mendoza",
-    "edad": 25,
-    "compras": 17,
-    "gasto": 2080.5,
-    "diasSinComprar": 6
-  },
-  {
-    "id": 2,
-    "nombre": "Ana Sofía Gómez",
-    "edad": 28,
-    "compras": 19,
-    "gasto": 2361.0,
-    "diasSinComprar": 7
-  },
-  {
-    "id": 3,
-    "nombre": "Javier Hernández",
-    "edad": 31,
-    "compras": 21,
-    "gasto": 2641.5,
-    "diasSinComprar": 8
-  },
-  {
-    "id": 4,
-    "nombre": "Laura Ramos",
-    "edad": 34,
-    "compras": 23,
-    "gasto": 2922.0,
-    "diasSinComprar": 9
-  },
-  {
-    "id": 5,
-    "nombre": "Miguel Ángel Torres",
-    "edad": 37,
-    "compras": 25,
-    "gasto": 3202.5,
-    "diasSinComprar": 5
-  },
-  {
-    "id": 6,
-    "nombre": "Elena Beltrán",
-    "edad": 40,
-    "compras": 27,
-    "gasto": 3483.0,
-    "diasSinComprar": 6
-  },
-  {
-    "id": 7,
-    "nombre": "Fernando Castillo",
-    "edad": 43,
-    "compras": 29,
-    "gasto": 3763.5,
-    "diasSinComprar": 7
-  },
-  {
-    "id": 8,
-    "nombre": "Isabel Morales",
-    "edad": 46,
-    "compras": 31,
-    "gasto": 4044.0,
-    "diasSinComprar": 8
-  },
-  {
-    "id": 9,
-    "nombre": "Roberto Vargas",
-    "edad": 49,
-    "compras": 33,
-    "gasto": 4324.5,
-    "diasSinComprar": 9
-  },
-  {
-    "id": 10,
-    "nombre": "Patricia Aguilar",
-    "edad": 52,
-    "compras": 35,
-    "gasto": 4605.0,
-    "diasSinComprar": 5
-  },
-  {
-    "id": 11,
-    "nombre": "Gabriel Castro",
-    "edad": 55,
-    "compras": 6,
-    "gasto": 895,
-    "diasSinComprar": 21
-  },
-  {
-    "id": 12,
-    "nombre": "Carmen Ortiz",
-    "edad": 58,
-    "compras": 7,
-    "gasto": 940,
-    "diasSinComprar": 22
-  },
-  {
-    "id": 13,
-    "nombre": "David Lorenzo",
-    "edad": 61,
-    "compras": 8,
-    "gasto": 985,
-    "diasSinComprar": 23
-  },
-  {
-    "id": 14,
-    "nombre": "Sonia Ibáñez",
-    "edad": 24,
-    "compras": 9,
-    "gasto": 1030,
-    "diasSinComprar": 24
-  },
-  {
-    "id": 15,
-    "nombre": "Alejandro Gil",
-    "edad": 27,
-    "compras": 10,
-    "gasto": 1075,
-    "diasSinComprar": 25
-  },
-  {
-    "id": 16,
-    "nombre": "Lucía Serrano",
-    "edad": 30,
-    "compras": 11,
-    "gasto": 1120,
-    "diasSinComprar": 26
-  },
-  {
-    "id": 17,
-    "nombre": "Adrián Blanco",
-    "edad": 33,
-    "compras": 12,
-    "gasto": 1165,
-    "diasSinComprar": 27
-  },
-  {
-    "id": 18,
-    "nombre": "Marta Molina",
-    "edad": 36,
-    "compras": 13,
-    "gasto": 1210,
-    "diasSinComprar": 28
-  },
-  {
-    "id": 19,
-    "nombre": "Gonzalo Delgado",
-    "edad": 39,
-    "compras": 14,
-    "gasto": 1255,
-    "diasSinComprar": 29
-  },
-  {
-    "id": 20,
-    "nombre": "Paula Morales",
-    "edad": 42,
-    "compras": 5,
-    "gasto": 1300,
-    "diasSinComprar": 30
-  },
-  {
-    "id": 21,
-    "nombre": "Raúl Giménez",
-    "edad": 45,
-    "compras": 6,
-    "gasto": 1345,
-    "diasSinComprar": 31
-  },
-  {
-    "id": 22,
-    "nombre": "Silvia Rubio",
-    "edad": 48,
-    "compras": 7,
-    "gasto": 1390,
-    "diasSinComprar": 32
-  },
-  {
-    "id": 23,
-    "nombre": "Hugo Vidal",
-    "edad": 51,
-    "compras": 8,
-    "gasto": 1435,
-    "diasSinComprar": 33
-  },
-  {
-    "id": 24,
-    "nombre": "Natalia Marín",
-    "edad": 54,
-    "compras": 9,
-    "gasto": 1480,
-    "diasSinComprar": 34
-  },
-  {
-    "id": 25,
-    "nombre": "Óscar Reyes",
-    "edad": 57,
-    "compras": 10,
-    "gasto": 1525,
-    "diasSinComprar": 35
-  },
-  {
-    "id": 26,
-    "nombre": "Daniela Cano",
-    "edad": 60,
-    "compras": 4,
-    "gasto": 800,
-    "diasSinComprar": 41
-  },
-  {
-    "id": 27,
-    "nombre": "Enrique Medina",
-    "edad": 23,
-    "compras": 5,
-    "gasto": 825,
-    "diasSinComprar": 42
-  },
-  {
-    "id": 28,
-    "nombre": "Alba Iglesias",
-    "edad": 26,
-    "compras": 2,
-    "gasto": 850,
-    "diasSinComprar": 43
-  },
-  {
-    "id": 29,
-    "nombre": "Jorge Cortés",
-    "edad": 29,
-    "compras": 3,
-    "gasto": 875,
-    "diasSinComprar": 44
-  },
-  {
-    "id": 30,
-    "nombre": "Irene Garrido",
-    "edad": 32,
-    "compras": 4,
-    "gasto": 900,
-    "diasSinComprar": 45
-  },
-  {
-    "id": 31,
-    "nombre": "Álvaro Santos",
-    "edad": 35,
-    "compras": 5,
-    "gasto": 925,
-    "diasSinComprar": 46
-  },
-  {
-    "id": 32,
-    "nombre": "Rocío Peña",
-    "edad": 38,
-    "compras": 2,
-    "gasto": 950,
-    "diasSinComprar": 47
-  },
-  {
-    "id": 33,
-    "nombre": "Manuel Cruz",
-    "edad": 41,
-    "compras": 3,
-    "gasto": 975,
-    "diasSinComprar": 48
-  },
-  {
-    "id": 34,
-    "nombre": "Alicia Gallego",
-    "edad": 44,
-    "compras": 4,
-    "gasto": 1000,
-    "diasSinComprar": 49
-  },
-  {
-    "id": 35,
-    "nombre": "Víctor Calvo",
-    "edad": 47,
-    "compras": 5,
-    "gasto": 1025,
-    "diasSinComprar": 50
-  },
-  {
-    "id": 36,
-    "nombre": "Cristina León",
-    "edad": 50,
-    "compras": 2,
-    "gasto": 1050,
-    "diasSinComprar": 51
-  },
-  {
-    "id": 37,
-    "nombre": "Mario Vidal",
-    "edad": 53,
-    "compras": 3,
-    "gasto": 1075,
-    "diasSinComprar": 52
-  },
-  {
-    "id": 38,
-    "nombre": "Beatriz Guerrero",
-    "edad": 56,
-    "compras": 4,
-    "gasto": 1100,
-    "diasSinComprar": 53
-  },
-  {
-    "id": 39,
-    "nombre": "Marcos Reyes",
-    "edad": 59,
-    "compras": 5,
-    "gasto": 1397,
-    "diasSinComprar": 68
-  },
-  {
-    "id": 40,
-    "nombre": "Lorena Caballero",
-    "edad": 22,
-    "compras": 1,
-    "gasto": 1420,
-    "diasSinComprar": 76
-  },
-  {
-    "id": 41,
-    "nombre": "Esteban Pastor",
-    "edad": 25,
-    "compras": 2,
-    "gasto": 1443,
-    "diasSinComprar": 84
-  },
-  {
-    "id": 42,
-    "nombre": "Yolanda Roman",
-    "edad": 28,
-    "compras": 3,
-    "gasto": 1466,
-    "diasSinComprar": 92
-  },
-  {
-    "id": 43,
-    "nombre": "Felipe Arias",
-    "edad": 31,
-    "compras": 4,
-    "gasto": 1489,
-    "diasSinComprar": 100
-  },
-  {
-    "id": 44,
-    "nombre": "Gema Bravo",
-    "edad": 34,
-    "compras": 5,
-    "gasto": 1512,
-    "diasSinComprar": 108
-  },
-  {
-    "id": 45,
-    "nombre": "Ignacio Sanz",
-    "edad": 37,
-    "compras": 1,
-    "gasto": 1535,
-    "diasSinComprar": 116
-  },
-  {
-    "id": 46,
-    "nombre": "Teresa Parejo",
-    "edad": 40,
-    "compras": 2,
-    "gasto": 1558,
-    "diasSinComprar": 124
-  },
-  {
-    "id": 47,
-    "nombre": "Rafaela Benítez",
-    "edad": 43,
-    "compras": 3,
-    "gasto": 1581,
-    "diasSinComprar": 132
-  },
-  {
-    "id": 48,
-    "nombre": "Héctor Soler",
-    "edad": 46,
-    "compras": 4,
-    "gasto": 1604,
-    "diasSinComprar": 140
-  },
-  {
-    "id": 49,
-    "nombre": "Clara Esteban",
-    "edad": 49,
-    "compras": 5,
-    "gasto": 1627,
-    "diasSinComprar": 148
-  },
-  {
-    "id": 50,
-    "nombre": "Tomás Crespo",
-    "edad": 52,
-    "compras": 1,
-    "gasto": 1650,
-    "diasSinComprar": 156
-  }
+export const CLIENTES_FALLBACK = [
+  {"id": 1, "nombre": "Carlos Mendoza", "edad": 34, "compras": 17, "gasto": 2080.5, "diasSinComprar": 12},
+  {"id": 2, "nombre": "Ana Sofía Gómez", "edad": 28, "compras": 19, "gasto": 2361.0, "diasSinComprar": 5},
+  {"id": 3, "nombre": "Javier Hernández", "edad": 42, "compras": 21, "gasto": 2641.5, "diasSinComprar": 18},
+  {"id": 4, "nombre": "Laura Ramos", "edad": 31, "compras": 23, "gasto": 2922.0, "diasSinComprar": 2},
+  {"id": 5, "nombre": "Miguel Ángel Torres", "edad": 45, "compras": 25, "gasto": 3202.5, "diasSinComprar": 8},
+  {"id": 6, "nombre": "Elena Beltrán", "edad": 29, "compras": 27, "gasto": 3483.0, "diasSinComprar": 15},
+  {"id": 7, "nombre": "Fernando Castillo", "edad": 50, "compras": 29, "gasto": 3763.5, "diasSinComprar": 4},
+  {"id": 8, "nombre": "Isabel Morales", "edad": 37, "compras": 31, "gasto": 4044.0, "diasSinComprar": 9},
+  {"id": 9, "nombre": "Roberto Vargas", "edad": 33, "compras": 33, "gasto": 4324.5, "diasSinComprar": 1},
+  {"id": 10, "nombre": "Patricia Aguilar", "edad": 39, "compras": 35, "gasto": 4605.0, "diasSinComprar": 6},
+  {"id": 11, "nombre": "Gabriel Navarro", "edad": 26, "compras": 8, "gasto": 750.0, "diasSinComprar": 14},
+  {"id": 12, "nombre": "Sofia Delgado", "edad": 30, "compras": 10, "gasto": 920.0, "diasSinComprar": 22},
+  {"id": 13, "nombre": "Alejandro Peña", "edad": 48, "compras": 12, "gasto": 1100.0, "diasSinComprar": 7},
+  {"id": 14, "nombre": "Carmen Blanco", "edad": 35, "compras": 9, "gasto": 840.5, "diasSinComprar": 30},
+  {"id": 15, "nombre": "Daniel Cabrera", "edad": 27, "compras": 14, "gasto": 1350.0, "diasSinComprar": 11},
+  {"id": 16, "nombre": "Lucía Campos", "edad": 32, "compras": 11, "gasto": 980.0, "diasSinComprar": 19},
+  {"id": 17, "nombre": "Adrian Vega", "edad": 41, "compras": 15, "gasto": 1420.0, "diasSinComprar": 3},
+  {"id": 18, "nombre": "Marta Fuentes", "edad": 24, "compras": 7, "gasto": 620.0, "diasSinComprar": 25},
+  {"id": 19, "nombre": "Raúl Iglesias", "edad": 38, "compras": 13, "gasto": 1280.0, "diasSinComprar": 16},
+  {"id": 20, "nombre": "Paula Morales", "edad": 36, "compras": 12, "gasto": 1500.0, "diasSinComprar": 10},
+  {"id": 21, "nombre": "Jorge Giménez", "edad": 25, "compras": 3, "gasto": 220.0, "diasSinComprar": 40},
+  {"id": 22, "nombre": "Silvia Rubio", "edad": 44, "compras": 13, "gasto": 1510.0, "diasSinComprar": 5},
+  {"id": 23, "nombre": "Hugo Vidal", "edad": 33, "compras": 14, "gasto": 1555.0, "diasSinComprar": 13},
+  {"id": 24, "nombre": "Natalia Marín", "edad": 29, "compras": 7, "gasto": 1600.0, "diasSinComprar": 21},
+  {"id": 25, "nombre": "Óscar Reyes", "edad": 47, "compras": 8, "gasto": 1645.0, "diasSinComprar": 17},
+  {"id": 26, "nombre": "Christina Santana", "edad": 30, "compras": 5, "gasto": 410.0, "diasSinComprar": 35},
+  {"id": 27, "nombre": "Gonzalo Cruz", "edad": 52, "compras": 4, "gasto": 380.0, "diasSinComprar": 45},
+  {"id": 28, "nombre": "Alicia Méndez", "edad": 23, "compras": 6, "gasto": 490.0, "diasSinComprar": 18},
+  {"id": 29, "nombre": "Guillermo Diez", "edad": 39, "compras": 2, "gasto": 190.0, "diasSinComprar": 50},
+  {"id": 30, "nombre": "Marina Gallego", "edad": 34, "compras": 5, "gasto": 450.0, "diasSinComprar": 28},
+  {"id": 31, "nombre": "Emilio Calvo", "edad": 43, "compras": 3, "gasto": 280.0, "diasSinComprar": 55},
+  {"id": 32, "nombre": "Nuria Vidal", "edad": 27, "compras": 4, "gasto": 320.0, "diasSinComprar": 32},
+  {"id": 33, "nombre": "Jaime Cano", "edad": 36, "compras": 6, "gasto": 480.0, "diasSinComprar": 12},
+  {"id": 34, "nombre": "Rosa Maria Prieto", "edad": 49, "compras": 2, "gasto": 150.0, "diasSinComprar": 42},
+  {"id": 35, "nombre": "Manuel Salvador", "edad": 31, "compras": 5, "gasto": 430.0, "diasSinComprar": 20},
+  {"id": 36, "nombre": "Beatriz Guerrero", "edad": 22, "compras": 4, "gasto": 357.0, "diasSinComprar": 15},
+  {"id": 37, "nombre": "Alvaro Serrano", "edad": 40, "compras": 3, "gasto": 290.0, "diasSinComprar": 58},
+  {"id": 38, "nombre": "Lorena Crespo", "edad": 28, "compras": 5, "gasto": 460.0, "diasSinComprar": 26},
+  {"id": 39, "nombre": "Marcos Reyes", "edad": 46, "compras": 6, "gasto": 563.0, "diasSinComprar": 61},
+  {"id": 40, "nombre": "Lorena Caballero", "edad": 35, "compras": 7, "gasto": 575.0, "diasSinComprar": 63},
+  {"id": 41, "nombre": "Esteban Pastor", "edad": 51, "compras": 11, "gasto": 1380.0, "diasSinComprar": 73},
+  {"id": 42, "nombre": "Yolanda Roman", "edad": 43, "compras": 12, "gasto": 1410.0, "diasSinComprar": 81},
+  {"id": 43, "nombre": "Felipe Arias", "edad": 37, "compras": 13, "gasto": 1440.0, "diasSinComprar": 89},
+  {"id": 44, "nombre": "Gema Bravo", "edad": 29, "compras": 14, "gasto": 1470.0, "diasSinComprar": 97},
+  {"id": 45, "nombre": "Ignacio Sanz", "edad": 44, "compras": 15, "gasto": 1500.0, "diasSinComprar": 105},
+  {"id": 46, "nombre": "Teresa Parejo", "edad": 38, "compras": 16, "gasto": 1530.0, "diasSinComprar": 113},
+  {"id": 47, "nombre": "Rafaela Benítez", "edad": 50, "compras": 17, "gasto": 1560.0, "diasSinComprar": 121},
+  {"id": 48, "nombre": "Héctor Soler", "edad": 32, "compras": 18, "gasto": 1590.0, "diasSinComprar": 129},
+  {"id": 49, "nombre": "Clara Esteban", "edad": 27, "compras": 19, "gasto": 1620.0, "diasSinComprar": 137},
+  {"id": 50, "nombre": "Tomás Crespo", "edad": 45, "compras": 20, "gasto": 1650.0, "diasSinComprar": 145}
 ];
 
-export function validarCliente(cliente) {
-  if (!cliente || typeof cliente !== 'object') return false;
-  const { id, nombre, edad, compras, gasto, diasSinComprar } = cliente;
+export function validarCliente(c) {
   return (
-    typeof id === 'number' && id > 0 &&
-    typeof nombre === 'string' && nombre.trim().length > 0 &&
-    typeof edad === 'number' && edad >= 0 &&
-    typeof compras === 'number' && compras >= 0 &&
-    typeof gasto === 'number' && gasto >= 0 &&
-    typeof diasSinComprar === 'number' && diasSinComprar >= 0
+    c &&
+    typeof c.id === 'number' &&
+    typeof c.nombre === 'string' && c.nombre.trim() !== '' &&
+    typeof c.edad === 'number' && c.edad > 0 &&
+    typeof c.compras === 'number' && c.compras >= 0 &&
+    typeof c.gasto === 'number' && c.gasto >= 0 &&
+    typeof c.diasSinComprar === 'number' && c.diasSinComprar >= 0
   );
 }
 
-export async function cargarClientes() {
+export function cargarDatos() {
   try {
-    const response = await fetch('./data/clientes.json');
-    if (response.ok) {
-      const data = await response.json();
-      const validos = data.filter(validarCliente);
-      if (validos.length > 0) return validos;
-    }
-  } catch (err) {
-    console.warn('CORS / file:// detectado. Cargando dataset embebido como respaldo:', err.message);
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = dirname(__filename);
+    const jsonPath = join(__dirname, '../data/clientes.json');
+    const rawData = readFileSync(jsonPath, 'utf-8');
+    const clientes = JSON.parse(rawData);
+    return clientes.filter(validarCliente);
+  } catch (error) {
+    return CLIENTES_FALLBACK.filter(validarCliente);
   }
-  return CLIENTES_EMBEDDED.filter(validarCliente);
 }

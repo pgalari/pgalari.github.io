@@ -1,19 +1,30 @@
-// src/filtros.js - FASE 4: Consultas y Filtros
+/**
+ * FASE 4: Consultas y Filtros Específicos
+ */
+import { SEGMENTOS } from './clasificacion.js';
 
-import { SEGMENTOS, clasificarCliente } from './clasificacion.js';
-
-export function obtenerPorSegmento(clientes, segmentoDeseado) {
-  return clientes.filter(c => (c.segmento || clasificarCliente(c)) === segmentoDeseado);
+export function obtenerClientesPorSegmento(clientesSegmentados, segmento) {
+  return clientesSegmentados.filter(c => c.segmento === segmento);
 }
 
-export function obtenerGastoSuperiorMedia(clientes, gastoMedio) {
-  return clientes.filter(c => c.gasto > gastoMedio);
+export function obtenerClientesPremium(clientesSegmentados) {
+  return obtenerClientesPorSegmento(clientesSegmentados, SEGMENTOS.PREMIUM);
 }
 
-export function obtenerTop5(clientes) {
-  return [...clientes].sort((a, b) => b.gasto - a.gasto).slice(0, 5);
+export function obtenerClientesRiesgo(clientesSegmentados) {
+  return obtenerClientesPorSegmento(clientesSegmentados, SEGMENTOS.RIESGO);
 }
 
-export function obtenerInactivos(clientes, diasLimite = 60) {
-  return clientes.filter(c => c.diasSinComprar > diasLimite);
+export function obtenerGastoSuperiorMedia(clientesSegmentados, gastoMedio) {
+  return clientesSegmentados.filter(c => c.gasto > gastoMedio);
+}
+
+export function obtenerTop5Gasto(clientesSegmentados) {
+  return [...clientesSegmentados]
+    .sort((a, b) => b.gasto - a.gasto)
+    .slice(0, 5);
+}
+
+export function obtenerInactivos(clientesSegmentados, umbralDias = 60) {
+  return clientesSegmentados.filter(c => c.diasSinComprar > umbralDias);
 }

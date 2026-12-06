@@ -1,43 +1,74 @@
-// src/informe.js - FASE 5: Informe en Consola
-
+/**
+ * FASE 5: Generador e Impresor de Informe Consola
+ */
 import { calcularEstadisticas } from './estadisticas.js';
-import { clasificarTodos, SEGMENTOS } from './clasificacion.js';
-import { obtenerPorSegmento, obtenerGastoSuperiorMedia, obtenerTop5, obtenerInactivos } from './filtros.js';
-import { RECOMENDACIONES } from './recomendaciones.js';
 
-export function generarInformeConsole(clientes) {
-  const procesados = clasificarTodos(clientes);
-  const stats = calcularEstadisticas(procesados);
-  const premium = obtenerPorSegmento(procesados, SEGMENTOS.PREMIUM);
-  const activos = obtenerPorSegmento(procesados, SEGMENTOS.ACTIVO);
-  const ocasionales = obtenerPorSegmento(procesados, SEGMENTOS.OCASIONAL);
-  const riesgo = obtenerPorSegmento(procesados, SEGMENTOS.RIESGO);
-  const superanMedia = obtenerGastoSuperiorMedia(procesados, stats.gastoMedio);
-  const top5 = obtenerTop5(procesados);
-  const inactivos = obtenerInactivos(procesados, 60);
+export function generarInformeTexto(clientesSegmentados, stats, premium, riesgo, supMedia, top5, inactivos, estrategias) {
+  const fEuro = val => val.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
-  console.log('\n===========================================================================');
-  console.log('        PROYECTO JAVASCRIPT - ANALIZADOR INTELIGENTE DE CLIENTES V1       ');
-  console.log('                        INFORME DE AUDITORÍA Y SEGMENTACIÓN               ');
-  console.log('===========================================================================');
-  console.log(`Fecha de generación: ${new Date().toLocaleString('es-ES')}`);
-  console.log('\n---------------------------------------------------------------------------');
-  console.log(' 1. RESUMEN DE ESTADÍSTICAS GLOBALES');
-  console.log('---------------------------------------------------------------------------');
-  console.log(` • Total de Clientes Analizados : ${stats.totalClientes}`);
-  console.log(` • Gasto Total Acumulado        : ${stats.gastoTotal.toLocaleString('es-ES')} €`);
-  console.log(` • Gasto Medio por Cliente      : ${stats.gastoMedio} €`);
-  console.log(` • Gasto Máximo Registrado      : ${stats.gastoMaximo} € (${stats.clienteMaximo})`);
-  console.log(` • Gasto Mínimo Registrado      : ${stats.gastoMinimo} € (${stats.clienteMinimo})`);
-  console.log(` • Compras Totales / Medias     : ${stats.comprasTotales} compras (${stats.comprasMedias} de media)`);
-  console.log(` • Edad Media de Clientes       : ${stats.edadMedia} años`);
-  console.log(` • Inactividad Media            : ${stats.inactividadMedia} días`);
+  let txt = `
+===========================================================================
+        PROYECTO JAVASCRIPT - ANALIZADOR INTELIGENTE DE CLIENTES V1       
+                        INFORME DE AUDITORÍA Y SEGMENTACIÓN               
+===========================================================================
+Fecha de generación: ${new Date().toLocaleString()}
 
-  console.log('\n---------------------------------------------------------------------------');
-  console.log(' 2. CLASIFICACIÓN Y SEGMENTACIÓN DEL DATASET');
-  console.log('---------------------------------------------------------------------------');
-  console.log(` • Segmento [PREMIUM  ] : ${premium.length} clientes (${((premium.length/stats.totalClientes)*100).toFixed(1)}%)`);
-  console.log(` • Segmento [ACTIVO   ] : ${activos.length} clientes (${((activos.length/stats.totalClientes)*100).toFixed(1)}%)`);
-  console.log(` • Segmento [OCASIONAL] : ${ocasionales.length} clientes (${((ocasionales.length/stats.totalClientes)*100).toFixed(1)}%)`);
-  console.log(` • Segmento [RIESGO   ] : ${riesgo.length} clientes (${((riesgo.length/stats.totalClientes)*100).toFixed(1)}%)`);
+---------------------------------------------------------------------------
+ 1. RESUMEN DE ESTADÍSTICAS GLOBALES
+---------------------------------------------------------------------------
+ • Total de Clientes Analizados : ${stats.totalClientes}
+ • Gasto Total Acumulado        : ${fEuro(stats.gastoTotal)}
+ • Gasto Medio por Cliente      : ${fEuro(stats.gastoMedio)}
+ • Gasto Máximo Registrado      : ${fEuro(stats.gastoMaximo)} (${stats.clienteMaximo.nombre})
+ • Gasto Mínimo Registrado      : ${fEuro(stats.gastoMinimo)} (${stats.clienteMinimo.nombre})
+ • Compras Totales / Medias     : ${stats.totalCompras} compras (${stats.comprasMedias.toFixed(2)} de media)
+ • Edad Media de Clientes       : ${stats.edadMedia.toFixed(1)} años
+ • Inactividad Media            : ${stats.inactividadMedia.toFixed(1)} días
+
+---------------------------------------------------------------------------
+ 2. CLASIFICACIÓN Y SEGMENTACIÓN DEL DATASET
+---------------------------------------------------------------------------
+ • Segmento [PREMIUM  ] : ${premium.length} clientes (${((premium.length/stats.totalClientes)*100).toFixed(1)}%)
+ • Segmento [ACTIVO   ] : ${clientesSegmentados.filter(c=>c.segmento==='ACTIVO').length} clientes (${((clientesSegmentados.filter(c=>c.segmento==='ACTIVO').length/stats.totalClientes)*100).toFixed(1)}%)
+ • Segmento [OCASIONAL] : ${clientesSegmentados.filter(c=>c.segmento==='OCASIONAL').length} clientes (${((clientesSegmentados.filter(c=>c.segmento==='OCASIONAL').length/stats.totalClientes)*100).toFixed(1)}%)
+ • Segmento [RIESGO   ] : ${riesgo.length} clientes (${((riesgo.length/stats.totalClientes)*100).toFixed(1)}%)
+
+---------------------------------------------------------------------------
+ 3. RESULTADOS DE CONSULTAS Y FILTROS ESPECÍFICOS
+---------------------------------------------------------------------------
+ A) Clientes Premium (${premium.length} registros):
+${premium.map(c => `    - ID: ${c.id.toString().padStart(2, ' ')} | ${c.nombre.padEnd(22, ' ')} | Gasto: ${c.gasto} € | Compras: ${c.compras}`).join('\n')}
+
+ B) Clientes en Riesgo (${riesgo.length} registros):
+${riesgo.map(c => `    - ID: ${c.id.toString().padStart(2, ' ')} | ${c.nombre.padEnd(22, ' ')} | Días sin comprar: ${c.diasSinComprar} días | Gasto: ${c.gasto} €`).join('\n')}
+
+ C) Clientes con Gasto Superior a la Media (>${stats.gastoMedio.toFixed(2)} €) (${supMedia.length} registros):
+    Total clientes que superan el promedio: ${supMedia.length} (${((supMedia.length/stats.totalClientes)*100).toFixed(1)}% de la cartera)
+
+ D) TOP 5 Clientes por Gasto Acumulado:
+${top5.map((c, i) => `    ${i+1}. ${c.nombre.padEnd(22, ' ')} | Gasto: ${c.gasto} € | Segmento: ${c.segmento}`).join('\n')}
+
+ E) Clientes Inactivos (>60 días sin comprar) (${inactivos.length} registros):
+${inactivos.map(c => `    - ID: ${c.id.toString().padStart(2, ' ')} | ${c.nombre.padEnd(22, ' ')} | Inactividad: ${c.diasSinComprar} días`).join('\n')}
+
+---------------------------------------------------------------------------
+ 4. PLAN DE RECOMENDACIONES COMERCIALES Y ESTRATEGIA
+---------------------------------------------------------------------------
+`;
+
+  Object.entries(estrategias).forEach(([seg, est]) => {
+    txt += `
+ ► SEGMENTO: ${seg}
+   Título  : ${est.titulo}
+   Acciones:
+${est.acciones.map(a => `     * ${a}`).join('\n')}
+`;
+  });
+
+  txt += `
+===========================================================================
+                   FIN DEL INFORME - PROYECTO JAVASCRIPT                   
+===========================================================================
+`;
+  return txt;
 }

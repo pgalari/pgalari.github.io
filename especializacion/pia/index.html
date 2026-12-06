@@ -4,139 +4,149 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PROYECTO JAVASCRIPT - Analizador Inteligente de Clientes V1</title>
-  <!-- Bootstrap 5.3 CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5.0.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Custom CSS -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-dark text-light">
 
   <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-body-tertiary border-bottom border-secondary sticky-top shadow-sm">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-secondary bg-gradient shadow-sm sticky-top">
     <div class="container-fluid px-4">
-      <a class="navbar-brand d-flex align-items-center gap-2 font-monospace" href="#">
-        <i class="bi bi-cpu-fill text-primary fs-4"></i>
-        <span class="fw-bold tracking-tight">ANALIZADOR INTELIGENTE V1</span>
-        <span class="badge bg-primary ms-2 px-2 py-1 fs-7">PROYECTO JAVASCRIPT</span>
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="#">
+        <i class="bi bi-cpu-fill text-info"></i>
+        <span>PROYECTO JAVASCRIPT</span>
+        <span class="badge bg-primary fs-6 ms-2">v1.0</span>
       </a>
-      <div class="d-flex align-items-center gap-3">
-        <div id="statusBadge" class="badge bg-secondary px-3 py-2">Inicializando...</div>
-      </div>
+      <span class="navbar-text text-light d-none d-md-inline-block">
+        <i class="bi bi-person-badge me-1"></i> Analizador Inteligente de Clientes
+      </span>
     </div>
   </nav>
 
   <div class="container-fluid px-4 py-4">
 
-    <!-- Hero Header -->
-    <div class="p-4 p-md-5 mb-4 rounded-4 bg-gradient-dark border border-secondary shadow-lg">
-      <div class="row align-items-center">
-        <div class="col-lg-8">
-          <div class="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill bg-primary-subtle text-primary border border-primary-subtle small fw-bold">
-            <i class="bi bi-stars"></i> Módulo de Análisis de Clientes y CRM
-          </div>
-          <h1 class="display-5 fw-extrabold text-white mb-2">Auditoría & Segmentación de Clientes</h1>
-          <p class="fs-6 text-muted mb-0">Sistema integral en JavaScript nativo para la validación de 50 registros, cálculo de estadísticas globales, segmentación en 4 niveles y recomendación comercial automatizada.</p>
+    <!-- Hero Banner -->
+    <div class="p-4 mb-4 bg-gradient bg-dark border border-secondary rounded-3 shadow-sm">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+          <h1 class="display-6 fw-bold text-info mb-1">
+            <i class="bi bi-bar-chart-line-fill me-2"></i>Dashboard de Auditoría y Segmentación
+          </h1>
+          <p class="text-secondary mb-0">
+            Análisis exploratorio, estadístico y comercial sobre la cartera de <strong>50 clientes</strong>.
+          </p>
         </div>
-        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-          <button class="btn btn-primary btn-lg px-4 shadow" onclick="window.location.reload()">
-            <i class="bi bi-arrow-clockwise me-2"></i> Recargar Datos
+        <div>
+          <button id="btnReload" class="btn btn-outline-info">
+            <i class="bi bi-arrow-clockwise me-1"></i> Recargar Datos
           </button>
         </div>
       </div>
     </div>
 
-    <!-- FASE 2: KPIs Grid -->
+    <!-- KPIs Row (FASE 2) -->
     <div class="row g-3 mb-4">
-      <div class="col-6 col-md-4 col-xl">
-        <div class="card h-100 border-0 bg-body-tertiary border-start border-primary border-4 shadow-sm">
+      <div class="col-12 col-sm-6 col-xl-2-4">
+        <div class="card h-100 bg-secondary bg-opacity-25 border-start border-4 border-info shadow-sm">
           <div class="card-body">
-            <div class="text-muted small fw-semibold text-uppercase mb-1"><i class="bi bi-people me-1"></i> Clientes</div>
-            <h3 class="fw-bold mb-0 text-white" id="kpiTotalClientes">-</h3>
-            <div class="small text-muted mt-1">Registros Validados</div>
+            <div class="text-uppercase text-info fw-bold small mb-1">Total Clientes</div>
+            <div class="fs-2 fw-bold text-white" id="kpiTotalClients">50</div>
+            <div class="small text-secondary"><i class="bi bi-check-circle-fill text-success me-1"></i>100% Validados</div>
           </div>
         </div>
       </div>
-
-      <div class="col-6 col-md-4 col-xl">
-        <div class="card h-100 border-0 bg-body-tertiary border-start border-success border-4 shadow-sm">
+      <div class="col-12 col-sm-6 col-xl-2-4">
+        <div class="card h-100 bg-secondary bg-opacity-25 border-start border-4 border-success shadow-sm">
           <div class="card-body">
-            <div class="text-muted small fw-semibold text-uppercase mb-1"><i class="bi bi-currency-euro me-1"></i> Gasto Total</div>
-            <h3 class="fw-bold mb-0 text-success" id="kpiGastoTotal">-</h3>
-            <div class="small text-muted mt-1">Acumulado Cartera</div>
+            <div class="text-uppercase text-success fw-bold small mb-1">Gasto Acumulado</div>
+            <div class="fs-2 fw-bold text-white" id="kpiTotalGasto">0,00 €</div>
+            <div class="small text-secondary">Facturación cartera</div>
           </div>
         </div>
       </div>
-
-      <div class="col-6 col-md-4 col-xl">
-        <div class="card h-100 border-0 bg-body-tertiary border-start border-info border-4 shadow-sm">
+      <div class="col-12 col-sm-6 col-xl-2-4">
+        <div class="card h-100 bg-secondary bg-opacity-25 border-start border-4 border-warning shadow-sm">
           <div class="card-body">
-            <div class="text-muted small fw-semibold text-uppercase mb-1"><i class="bi bi-calculator me-1"></i> Gasto Medio</div>
-            <h3 class="fw-bold mb-0 text-info" id="kpiGastoMedio">-</h3>
-            <div class="small text-muted mt-1">Ticket Promedio</div>
+            <div class="text-uppercase text-warning fw-bold small mb-1">Gasto Medio</div>
+            <div class="fs-2 fw-bold text-white" id="kpiGastoMedio">0,00 €</div>
+            <div class="small text-secondary">Promedio por cliente</div>
           </div>
         </div>
       </div>
-
-      <div class="col-6 col-md-4 col-xl">
-        <div class="card h-100 border-0 bg-body-tertiary border-start border-warning border-4 shadow-sm">
+      <div class="col-12 col-sm-6 col-xl-2-4">
+        <div class="card h-100 bg-secondary bg-opacity-25 border-start border-4 border-primary shadow-sm">
           <div class="card-body">
-            <div class="text-muted small fw-semibold text-uppercase mb-1"><i class="bi bi-cart-check me-1"></i> Compras Medias</div>
-            <h3 class="fw-bold mb-0 text-warning" id="kpiComprasMedias">-</h3>
-            <div class="small text-muted mt-1">Frecuencia Pedidos</div>
+            <div class="text-uppercase text-primary fw-bold small mb-1">Compras Medias</div>
+            <div class="fs-2 fw-bold text-white" id="kpiComprasMedias">0</div>
+            <div class="small text-secondary">Pedidos por cliente</div>
           </div>
         </div>
       </div>
-
-      <div class="col-6 col-md-4 col-xl">
-        <div class="card h-100 border-0 bg-body-tertiary border-start border-danger border-4 shadow-sm">
+      <div class="col-12 col-sm-6 col-xl-2-4">
+        <div class="card h-100 bg-secondary bg-opacity-25 border-start border-4 border-danger shadow-sm">
           <div class="card-body">
-            <div class="text-muted small fw-semibold text-uppercase mb-1"><i class="bi bi-clock-history me-1"></i> Inactividad</div>
-            <h3 class="fw-bold mb-0 text-danger" id="kpiInactividad">-</h3>
-            <div class="small text-muted mt-1">Días sin Comprar (Promedio)</div>
+            <div class="text-uppercase text-danger fw-bold small mb-1">Inactividad Media</div>
+            <div class="fs-2 fw-bold text-white" id="kpiInactividadMedia">0d</div>
+            <div class="small text-secondary">Días sin comprar</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- FASE 3 y 4: Controls & Filter Toolbar -->
-    <div class="card border-secondary bg-body-tertiary mb-4 shadow-sm">
+    <!-- Segment Breakdown Badges -->
+    <div class="row g-3 mb-4">
+      <div class="col-12">
+        <div class="card bg-dark border-secondary shadow-sm">
+          <div class="card-body p-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="fw-bold text-light"><i class="bi bi-pie-chart-fill me-2 text-warning"></i>Distribución de Cartera:</span>
+            <div class="d-flex flex-wrap gap-2" id="segmentBadgesContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters & Queries Toolbar (FASE 4) -->
+    <div class="card bg-dark border-secondary mb-4 shadow-sm">
       <div class="card-body p-3">
         <div class="row g-3 align-items-center">
-          <div class="col-xl-9">
-            <div class="d-flex flex-wrap gap-2">
-              <button class="btn btn-primary btn-sm btn-filter active" data-filter="TODOS">
-                Todos <span class="badge bg-light text-dark ms-1" id="countTodos">0</span>
+          <div class="col-12 col-lg-8">
+            <div class="d-flex flex-wrap gap-2" id="filterButtonsContainer">
+              <button class="btn btn-outline-info active filter-btn" data-filter="ALL">
+                <i class="bi bi-grid-fill me-1"></i>Todos (<span id="cntAll">50</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="PREMIUM">
-                <i class="bi bi-star-fill text-warning me-1"></i> Premium <span class="badge bg-warning text-dark ms-1" id="countPremium">0</span>
+              <button class="btn btn-outline-warning filter-btn" data-filter="PREMIUM">
+                <i class="bi bi-star-fill me-1"></i>⭐ Premium (<span id="cntPremium">0</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="ACTIVO">
-                <i class="bi bi-lightning-charge-fill text-success me-1"></i> Activos <span class="badge bg-success ms-1" id="countActivos">0</span>
+              <button class="btn btn-outline-success filter-btn" data-filter="ACTIVO">
+                <i class="bi bi-lightning-charge-fill me-1"></i>⚡ Activos (<span id="cntActivos">0</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="OCASIONAL">
-                <i class="bi bi-bag me-1"></i> Ocasionales <span class="badge bg-info text-dark ms-1" id="countOcasionales">0</span>
+              <button class="btn btn-outline-primary filter-btn" data-filter="OCASIONAL">
+                <i class="bi bi-cart-check me-1"></i>🛒 Ocasionales (<span id="cntOcasionales">0</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="RIESGO">
-                <i class="bi bi-exclamation-triangle-fill text-danger me-1"></i> Riesgo <span class="badge bg-danger ms-1" id="countRiesgo">0</span>
+              <button class="btn btn-outline-danger filter-btn" data-filter="RIESGO">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>🚨 En Riesgo (<span id="cntRiesgo">0</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="SUPERAN_MEDIA">
-                <i class="bi bi-graph-up-arrow me-1"></i> > Gasto Medio <span class="badge bg-secondary ms-1" id="countSuperanMedia">0</span>
+              <button class="btn btn-outline-light filter-btn" data-filter="SUP_MEDIA">
+                <i class="bi bi-graph-up-arrow me-1"></i>📈 > Media Gasto (<span id="cntSupMedia">0</span>)
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="TOP5">
-                <i class="bi bi-trophy-fill text-warning me-1"></i> TOP 5 <span class="badge bg-warning text-dark ms-1" id="countTop5">0</span>
+              <button class="btn btn-outline-info filter-btn" data-filter="TOP5">
+                <i class="bi bi-trophy-fill me-1"></i>🏆 TOP 5 Gasto
               </button>
-              <button class="btn btn-outline-light btn-sm btn-filter" data-filter="INACTIVOS">
-                <i class="bi bi-hourglass-split me-1"></i> Inactivos >60d <span class="badge bg-danger ms-1" id="countInactivos">0</span>
+              <button class="btn btn-outline-danger filter-btn" data-filter="INACTIVOS">
+                <i class="bi bi-clock-history me-1"></i>⏳ Inactivos (>60d) (<span id="cntInactivos">0</span>)
               </button>
             </div>
           </div>
-
-          <div class="col-xl-3">
-            <div class="input-group input-group-sm">
-              <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+          <div class="col-12 col-lg-4">
+            <div class="input-group">
+              <span class="input-group-text bg-secondary text-light border-secondary"><i class="bi bi-search"></i></span>
               <input type="text" id="searchInput" class="form-control bg-dark text-light border-secondary" placeholder="Buscar cliente por nombre...">
             </div>
           </div>
@@ -144,110 +154,47 @@
       </div>
     </div>
 
-    <!-- Data Table Card -->
-    <div class="card border-secondary bg-body-tertiary shadow-sm mb-5">
-      <div class="card-header bg-transparent border-secondary py-3 d-flex justify-content-between align-items-center">
-        <h5 class="card-title mb-0 fw-bold d-flex align-items-center gap-2">
-          <i class="bi bi-table text-primary"></i> Cartera de Clientes Registrados
+    <!-- Main Table Card -->
+    <div class="card bg-dark border-secondary mb-4 shadow-sm">
+      <div class="card-header bg-secondary bg-opacity-25 border-secondary d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0 text-info fw-bold">
+          <i class="bi bi-table me-2"></i>Registros de Clientes (<span id="lblCountTable">50</span>)
         </h5>
-        <span class="small text-muted">Ordenado por ID</span>
+        <span class="badge bg-secondary" id="lblFilterActive">Filtro: Todos</span>
       </div>
       <div class="card-body p-0">
         <div class="table-responsive">
           <table class="table table-dark table-hover table-striped align-middle mb-0">
-            <thead class="table-secondary text-uppercase small font-monospace">
+            <thead class="table-secondary text-uppercase small">
               <tr>
-                <th style="width: 80px;">ID</th>
-                <th>Cliente</th>
-                <th>Segmento</th>
-                <th>Gasto Acumulado</th>
+                <th class="ps-3">ID</th>
+                <th>Nombre</th>
+                <th>Edad</th>
                 <th>Compras</th>
-                <th>Inactividad</th>
-                <th class="text-end" style="width: 120px;">Acciones</th>
+                <th>Gasto Acumulado</th>
+                <th>Días sin Comprar</th>
+                <th>Segmento</th>
+                <th class="text-end pe-3">Acción</th>
               </tr>
             </thead>
-            <tbody id="tablaClientesBody">
-              <!-- Loaded via JavaScript -->
+            <tbody id="tableBody">
+              <!-- Rendered dynamically -->
             </tbody>
           </table>
-        </div>
-
-        <div id="emptyStateMsg" class="text-center py-5 d-none">
-          <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
-          <p class="text-muted mb-0">No se encontraron clientes para el filtro o búsqueda seleccionada.</p>
         </div>
       </div>
     </div>
 
-    <!-- FASE 7: Grid de Recomendaciones Comerciales -->
-    <div class="mb-5">
-      <div class="d-flex align-items-center gap-2 mb-3">
-        <i class="bi bi-lightbulb-fill text-warning fs-4"></i>
-        <h4 class="fw-bold mb-0">FASE 7 - Estrategias & Recomendaciones Comerciales por Segmento</h4>
+    <!-- FASE 7: Recomendaciones Comerciales Section -->
+    <div class="card bg-dark border-secondary shadow-sm mb-4">
+      <div class="card-header bg-secondary bg-opacity-25 border-secondary">
+        <h5 class="card-title mb-0 text-warning fw-bold">
+          <i class="bi bi-lightbulb-fill me-2"></i>Estrategias y Recomendaciones Comerciales (FASE 7)
+        </h5>
       </div>
-      <div class="row g-3">
-        <div class="col-md-6 col-xl-3">
-          <div class="card h-100 bg-body-tertiary border-warning shadow-sm">
-            <div class="card-body">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-warning text-dark px-2 py-1">PREMIUM</span>
-                <span class="small text-muted fw-bold">Fidelización VIP</span>
-              </div>
-              <ul class="list-unstyled small mb-0 text-light opacity-90">
-                <li class="mb-2"><i class="bi bi-check2 text-warning me-1"></i> Gestor de cuenta personalizado.</li>
-                <li class="mb-2"><i class="bi bi-check2 text-warning me-1"></i> Venta privada y lanzamientos anticipados.</li>
-                <li><i class="bi bi-check2 text-warning me-1"></i> Programa de puntos multiplicados y VIP.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-          <div class="card h-100 bg-body-tertiary border-success shadow-sm">
-            <div class="card-body">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-success px-2 py-1">ACTIVO</span>
-                <span class="small text-muted fw-bold">Venta Cruzada</span>
-              </div>
-              <ul class="list-unstyled small mb-0 text-light opacity-90">
-                <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Recomendaciones de cross-selling.</li>
-                <li class="mb-2"><i class="bi bi-check2 text-success me-1"></i> Descuentos escalonados por volumen.</li>
-                <li><i class="bi bi-check2 text-success me-1"></i> Programas de suscripción mensual.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-          <div class="card h-100 bg-body-tertiary border-info shadow-sm">
-            <div class="card-body">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-info text-dark px-2 py-1">OCASIONAL</span>
-                <span class="small text-muted fw-bold">Activación</span>
-              </div>
-              <ul class="list-unstyled small mb-0 text-light opacity-90">
-                <li class="mb-2"><i class="bi bi-check2 text-info me-1"></i> Cupones de 2ª compra de bienvenida.</li>
-                <li class="mb-2"><i class="bi bi-check2 text-info me-1"></i> Email marketing automatizado.</li>
-                <li><i class="bi bi-check2 text-info me-1"></i> Envíos gratuitos por tiempo limitado.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-md-6 col-xl-3">
-          <div class="card h-100 bg-body-tertiary border-danger shadow-sm">
-            <div class="card-body">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-danger px-2 py-1">RIESGO</span>
-                <span class="small text-muted fw-bold">Win-back Urgente</span>
-              </div>
-              <ul class="list-unstyled small mb-0 text-light opacity-90">
-                <li class="mb-2"><i class="bi bi-check2 text-danger me-1"></i> Campaña agresiva "Te echamos de menos".</li>
-                <li class="mb-2"><i class="bi bi-check2 text-danger me-1"></i> Encuestas breves de insatisfacción.</li>
-                <li><i class="bi bi-check2 text-danger me-1"></i> Contacto directo a cuentas de alto valor.</li>
-              </ul>
-            </div>
-          </div>
+      <div class="card-body">
+        <div class="row g-3" id="recomGrid">
+          <!-- Rendered dynamically -->
         </div>
       </div>
     </div>
@@ -255,51 +202,286 @@
   </div>
 
   <!-- Modal Detalle Cliente -->
-  <div class="modal fade" id="clienteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="modalCliente" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content bg-dark text-light border-secondary">
         <div class="modal-header border-secondary">
-          <h5 class="modal-title fw-bold" id="modalNombre">Detalle del Cliente</h5>
+          <h5 class="modal-title text-info fw-bold" id="modalTitle">Ficha del Cliente</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <span class="badge bg-primary px-3 py-2 fs-6" id="modalSegmentoBadge">SEGMENTO</span>
-            <span class="text-muted font-monospace" id="modalId">#00</span>
-          </div>
-          <div class="row g-2 mb-4 text-center">
-            <div class="col-4">
-              <div class="p-2 bg-body-tertiary rounded border border-secondary">
-                <div class="small text-muted">Edad</div>
-                <div class="fw-bold" id="modalEdad">-</div>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="p-2 bg-body-tertiary rounded border border-secondary">
-                <div class="small text-muted">Gasto</div>
-                <div class="fw-bold text-success" id="modalGasto">-</div>
-              </div>
-            </div>
-            <div class="col-4">
-              <div class="p-2 bg-body-tertiary rounded border border-secondary">
-                <div class="small text-muted">Inactividad</div>
-                <div class="fw-bold text-danger" id="modalDias">-</div>
-              </div>
-            </div>
-          </div>
-
-          <h6 class="fw-bold text-warning mb-2" id="modalEstrategiaTitulo">Estrategia Comercial Sugerida</h6>
-          <ul class="list-group list-group-flush small" id="modalAccionesList">
-          </ul>
+        <div class="modal-body" id="modalBody">
+          <!-- Content -->
         </div>
         <div class="modal-footer border-secondary">
-          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="src/app.js"></script>
+  <!-- Footer -->
+  <footer class="footer mt-auto py-3 bg-secondary bg-opacity-25 text-center text-secondary border-top border-secondary">
+    <div class="container">
+      <small>PROYECTO JAVASCRIPT - ANALIZADOR INTELIGENTE DE CLIENTES V1 &copy; 2026</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Embedded Client Data & Engine Script -->
+  <script>
+    const RAW_DATA = [{"id": 1, "nombre": "Carlos Mendoza", "edad": 34, "compras": 17, "gasto": 2080.5, "diasSinComprar": 12}, {"id": 2, "nombre": "Ana Sofía Gómez", "edad": 28, "compras": 19, "gasto": 2361.0, "diasSinComprar": 5}, {"id": 3, "nombre": "Javier Hernández", "edad": 42, "compras": 21, "gasto": 2641.5, "diasSinComprar": 18}, {"id": 4, "nombre": "Laura Ramos", "edad": 31, "compras": 23, "gasto": 2922.0, "diasSinComprar": 2}, {"id": 5, "nombre": "Miguel Ángel Torres", "edad": 45, "compras": 25, "gasto": 3202.5, "diasSinComprar": 8}, {"id": 6, "nombre": "Elena Beltrán", "edad": 29, "compras": 27, "gasto": 3483.0, "diasSinComprar": 15}, {"id": 7, "nombre": "Fernando Castillo", "edad": 50, "compras": 29, "gasto": 3763.5, "diasSinComprar": 4}, {"id": 8, "nombre": "Isabel Morales", "edad": 37, "compras": 31, "gasto": 4044.0, "diasSinComprar": 9}, {"id": 9, "nombre": "Roberto Vargas", "edad": 33, "compras": 33, "gasto": 4324.5, "diasSinComprar": 1}, {"id": 10, "nombre": "Patricia Aguilar", "edad": 39, "compras": 35, "gasto": 4605.0, "diasSinComprar": 6}, {"id": 11, "nombre": "Gabriel Navarro", "edad": 26, "compras": 8, "gasto": 750.0, "diasSinComprar": 14}, {"id": 12, "nombre": "Sofia Delgado", "edad": 30, "compras": 10, "gasto": 920.0, "diasSinComprar": 22}, {"id": 13, "nombre": "Alejandro Peña", "edad": 48, "compras": 12, "gasto": 1100.0, "diasSinComprar": 7}, {"id": 14, "nombre": "Carmen Blanco", "edad": 35, "compras": 9, "gasto": 840.5, "diasSinComprar": 30}, {"id": 15, "nombre": "Daniel Cabrera", "edad": 27, "compras": 14, "gasto": 1350.0, "diasSinComprar": 11}, {"id": 16, "nombre": "Lucía Campos", "edad": 32, "compras": 11, "gasto": 980.0, "diasSinComprar": 19}, {"id": 17, "nombre": "Adrian Vega", "edad": 41, "compras": 15, "gasto": 1420.0, "diasSinComprar": 3}, {"id": 18, "nombre": "Marta Fuentes", "edad": 24, "compras": 7, "gasto": 620.0, "diasSinComprar": 25}, {"id": 19, "nombre": "Raúl Iglesias", "edad": 38, "compras": 13, "gasto": 1280.0, "diasSinComprar": 16}, {"id": 20, "nombre": "Paula Morales", "edad": 36, "compras": 12, "gasto": 1500.0, "diasSinComprar": 10}, {"id": 21, "nombre": "Jorge Giménez", "edad": 25, "compras": 3, "gasto": 220.0, "diasSinComprar": 40}, {"id": 22, "nombre": "Silvia Rubio", "edad": 44, "compras": 13, "gasto": 1510.0, "diasSinComprar": 5}, {"id": 23, "nombre": "Hugo Vidal", "edad": 33, "compras": 14, "gasto": 1555.0, "diasSinComprar": 13}, {"id": 24, "nombre": "Natalia Marín", "edad": 29, "compras": 7, "gasto": 1600.0, "diasSinComprar": 21}, {"id": 25, "nombre": "Óscar Reyes", "edad": 47, "compras": 8, "gasto": 1645.0, "diasSinComprar": 17}, {"id": 26, "nombre": "Christina Santana", "edad": 30, "compras": 5, "gasto": 410.0, "diasSinComprar": 35}, {"id": 27, "nombre": "Gonzalo Cruz", "edad": 52, "compras": 4, "gasto": 380.0, "diasSinComprar": 45}, {"id": 28, "nombre": "Alicia Méndez", "edad": 23, "compras": 6, "gasto": 490.0, "diasSinComprar": 18}, {"id": 29, "nombre": "Guillermo Diez", "edad": 39, "compras": 2, "gasto": 190.0, "diasSinComprar": 50}, {"id": 30, "nombre": "Marina Gallego", "edad": 34, "compras": 5, "gasto": 450.0, "diasSinComprar": 28}, {"id": 31, "nombre": "Emilio Calvo", "edad": 43, "compras": 3, "gasto": 280.0, "diasSinComprar": 55}, {"id": 32, "nombre": "Nuria Vidal", "edad": 27, "compras": 4, "gasto": 320.0, "diasSinComprar": 32}, {"id": 33, "nombre": "Jaime Cano", "edad": 36, "compras": 6, "gasto": 480.0, "diasSinComprar": 12}, {"id": 34, "nombre": "Rosa Maria Prieto", "edad": 49, "compras": 2, "gasto": 150.0, "diasSinComprar": 42}, {"id": 35, "nombre": "Manuel Salvador", "edad": 31, "compras": 5, "gasto": 430.0, "diasSinComprar": 20}, {"id": 36, "nombre": "Beatriz Guerrero", "edad": 22, "compras": 4, "gasto": 357.0, "diasSinComprar": 15}, {"id": 37, "nombre": "Alvaro Serrano", "edad": 40, "compras": 3, "gasto": 290.0, "diasSinComprar": 58}, {"id": 38, "nombre": "Lorena Crespo", "edad": 28, "compras": 5, "gasto": 460.0, "diasSinComprar": 26}, {"id": 39, "nombre": "Marcos Reyes", "edad": 46, "compras": 6, "gasto": 563.0, "diasSinComprar": 61}, {"id": 40, "nombre": "Lorena Caballero", "edad": 35, "compras": 7, "gasto": 575.0, "diasSinComprar": 63}, {"id": 41, "nombre": "Esteban Pastor", "edad": 51, "compras": 11, "gasto": 1380.0, "diasSinComprar": 73}, {"id": 42, "nombre": "Yolanda Roman", "edad": 43, "compras": 12, "gasto": 1410.0, "diasSinComprar": 81}, {"id": 43, "nombre": "Felipe Arias", "edad": 37, "compras": 13, "gasto": 1440.0, "diasSinComprar": 89}, {"id": 44, "nombre": "Gema Bravo", "edad": 29, "compras": 14, "gasto": 1470.0, "diasSinComprar": 97}, {"id": 45, "nombre": "Ignacio Sanz", "edad": 44, "compras": 15, "gasto": 1500.0, "diasSinComprar": 105}, {"id": 46, "nombre": "Teresa Parejo", "edad": 38, "compras": 16, "gasto": 1530.0, "diasSinComprar": 113}, {"id": 47, "nombre": "Rafaela Benítez", "edad": 50, "compras": 17, "gasto": 1560.0, "diasSinComprar": 121}, {"id": 48, "nombre": "Héctor Soler", "edad": 32, "compras": 18, "gasto": 1590.0, "diasSinComprar": 129}, {"id": 49, "nombre": "Clara Esteban", "edad": 27, "compras": 19, "gasto": 1620.0, "diasSinComprar": 137}, {"id": 50, "nombre": "Tomás Crespo", "edad": 45, "compras": 20, "gasto": 1650.0, "diasSinComprar": 145}];
+
+    const SEGMENTOS = {
+      PREMIUM: 'PREMIUM',
+      ACTIVO: 'ACTIVO',
+      OCASIONAL: 'OCASIONAL',
+      RIESGO: 'RIESGO'
+    };
+
+    const RECOMENDACIONES = {
+      PREMIUM: {
+        titulo: "Estrategia de Fidelización VIP",
+        badge: "bg-warning text-dark",
+        icon: "bi-star-fill",
+        acciones: [
+          "Asignar gestor de cuenta personalizado.",
+          "Ofrecer acceso anticipado a nuevos lanzamientos y ventas privadas.",
+          "Otorgar invitaciones a eventos VIP y programa de puntos multiplicados."
+        ]
+      },
+      ACTIVO: {
+        titulo: "Estrategia de Venta Cruzada y Frecuencia",
+        badge: "bg-success",
+        icon: "bi-lightning-charge-fill",
+        acciones: [
+          "Enviar recomendaciones de productos complementarios (cross-selling).",
+          "Ofrecer descuentos escalonados por volumen de compra.",
+          "Promover suscripciones o programas de fidelidad para aumentar el ticket medio."
+        ]
+      },
+      OCASIONAL: {
+        titulo: "Estrategia de Conversión y Activación",
+        badge: "bg-info text-dark",
+        icon: "bi-cart-check",
+        acciones: [
+          "Enviar cupones de descuento de bienvenida para la segunda compra.",
+          "Configurar campañas automatizadas de email marketing con productos superventas.",
+          "Ofrecer gastos de envío gratuitos por tiempo limitado para incentivar el pedido."
+        ]
+      },
+      RIESGO: {
+        titulo: "Estrategia Urgente de Reenganche (Win-back)",
+        badge: "bg-danger",
+        icon: "bi-exclamation-triangle-fill",
+        acciones: [
+          "Lanzar campaña agresiva de reactivación ('¡Te echamos de menos!') con descuento exclusivo.",
+          "Realizar encuesta rápida de satisfacción para detectar motivos de abandono.",
+          "Contactar telefónicamente a los clientes de mayor gasto en riesgo de fuga."
+        ]
+      }
+    };
+
+    function clasificarCliente(c) {
+      if (c.diasSinComprar > 60) return SEGMENTOS.RIESGO;
+      if (c.gasto >= 1500 || c.compras >= 18) return SEGMENTOS.PREMIUM;
+      if (c.gasto >= 500 || c.compras >= 6) return SEGMENTOS.ACTIVO;
+      return SEGMENTOS.OCASIONAL;
+    }
+
+    let clientesProcesados = RAW_DATA.map(c => ({
+      ...c,
+      segmento: clasificarCliente(c)
+    }));
+
+    let filtroActual = 'ALL';
+    let busquedaTexto = '';
+
+    function formatEuro(val) {
+      return val.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function calcularStats(data) {
+      const total = data.length;
+      if (total === 0) return {};
+      const gastoTotal = data.reduce((acc, c) => acc + c.gasto, 0);
+      const gastoMedio = gastoTotal / total;
+      const totalCompras = data.reduce((acc, c) => acc + c.compras, 0);
+      const comprasMedias = totalCompras / total;
+      const inactividadMedia = data.reduce((acc, c) => acc + c.diasSinComprar, 0) / total;
+      return { total, gastoTotal, gastoMedio, comprasMedias, inactividadMedia };
+    }
+
+    function renderKPIs() {
+      const stats = calcularStats(clientesProcesados);
+      document.getElementById('kpiTotalClients').textContent = stats.total;
+      document.getElementById('kpiTotalGasto').textContent = formatEuro(stats.gastoTotal);
+      document.getElementById('kpiGastoMedio').textContent = formatEuro(stats.gastoMedio);
+      document.getElementById('kpiComprasMedias').textContent = stats.comprasMedias.toFixed(1);
+      document.getElementById('kpiInactividadMedia').textContent = stats.inactividadMedia.toFixed(1) + 'd';
+
+      const countPremium = clientesProcesados.filter(c => c.segmento === SEGMENTOS.PREMIUM).length;
+      const countActivos = clientesProcesados.filter(c => c.segmento === SEGMENTOS.ACTIVO).length;
+      const countOcasionales = clientesProcesados.filter(c => c.segmento === SEGMENTOS.OCASIONAL).length;
+      const countRiesgo = clientesProcesados.filter(c => c.segmento === SEGMENTOS.RIESGO).length;
+      const countSupMedia = clientesProcesados.filter(c => c.gasto > stats.gastoMedio).length;
+      const countInactivos = clientesProcesados.filter(c => c.diasSinComprar > 60).length;
+
+      document.getElementById('cntAll').textContent = stats.total;
+      document.getElementById('cntPremium').textContent = countPremium;
+      document.getElementById('cntActivos').textContent = countActivos;
+      document.getElementById('cntOcasionales').textContent = countOcasionales;
+      document.getElementById('cntRiesgo').textContent = countRiesgo;
+      document.getElementById('cntSupMedia').textContent = countSupMedia;
+      document.getElementById('cntInactivos').textContent = countInactivos;
+
+      const container = document.getElementById('segmentBadgesContainer');
+      container.innerHTML = `
+        <span class="badge bg-warning text-dark p-2"><i class="bi bi-star-fill me-1"></i>Premium: ${countPremium} (${((countPremium/stats.total)*100).toFixed(0)}%)</span>
+        <span class="badge bg-success p-2"><i class="bi bi-lightning-charge-fill me-1"></i>Activos: ${countActivos} (${((countActivos/stats.total)*100).toFixed(0)}%)</span>
+        <span class="badge bg-info text-dark p-2"><i class="bi bi-cart-check me-1"></i>Ocasionales: ${countOcasionales} (${((countOcasionales/stats.total)*100).toFixed(0)}%)</span>
+        <span class="badge bg-danger p-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Riesgo: ${countRiesgo} (${((countRiesgo/stats.total)*100).toFixed(0)}%)</span>
+      `;
+    }
+
+    function getFilteredData() {
+      const stats = calcularStats(clientesProcesados);
+      let list = [...clientesProcesados];
+
+      if (filtroActual === 'PREMIUM') list = list.filter(c => c.segmento === SEGMENTOS.PREMIUM);
+      else if (filtroActual === 'ACTIVO') list = list.filter(c => c.segmento === SEGMENTOS.ACTIVO);
+      else if (filtroActual === 'OCASIONAL') list = list.filter(c => c.segmento === SEGMENTOS.OCASIONAL);
+      else if (filtroActual === 'RIESGO') list = list.filter(c => c.segmento === SEGMENTOS.RIESGO);
+      else if (filtroActual === 'SUP_MEDIA') list = list.filter(c => c.gasto > stats.gastoMedio);
+      else if (filtroActual === 'TOP5') list = list.sort((a,b) => b.gasto - a.gasto).slice(0, 5);
+      else if (filtroActual === 'INACTIVOS') list = list.filter(c => c.diasSinComprar > 60);
+
+      if (busquedaTexto.trim() !== '') {
+        const q = busquedaTexto.toLowerCase();
+        list = list.filter(c => c.nombre.toLowerCase().includes(q));
+      }
+
+      return list;
+    }
+
+    function renderTable() {
+      const data = getFilteredData();
+      const tbody = document.getElementById('tableBody');
+      document.getElementById('lblCountTable').textContent = data.length;
+      document.getElementById('lblFilterActive').textContent = `Filtro: ${filtroActual}`;
+
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-secondary">No se encontraron registros coincidentes.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.map(c => {
+        let badgeClass = 'bg-secondary';
+        if (c.segmento === SEGMENTOS.PREMIUM) badgeClass = 'bg-warning text-dark';
+        else if (c.segmento === SEGMENTOS.ACTIVO) badgeClass = 'bg-success';
+        else if (c.segmento === SEGMENTOS.OCASIONAL) badgeClass = 'bg-info text-dark';
+        else if (c.segmento === SEGMENTOS.RIESGO) badgeClass = 'bg-danger';
+
+        let diasClass = c.diasSinComprar > 60 ? 'text-danger fw-bold' : 'text-light';
+
+        return `
+          <tr>
+            <td class="ps-3 text-secondary fw-bold">#${c.id}</td>
+            <td class="fw-bold text-white">${c.nombre}</td>
+            <td>${c.edad} años</td>
+            <td><i class="bi bi-bag-check me-1 text-info"></i>${c.compras}</td>
+            <td class="fw-bold text-success">${formatEuro(c.gasto)}</td>
+            <td class="${diasClass}"><i class="bi bi-calendar-event me-1"></i>${c.diasSinComprar} días</td>
+            <td><span class="badge ${badgeClass}">${c.segmento}</span></td>
+            <td class="text-end pe-3">
+              <button class="btn btn-sm btn-outline-info" onclick="verModalCliente(${c.id})">
+                <i class="bi bi-eye"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderRecomendaciones() {
+      const grid = document.getElementById('recomGrid');
+      grid.innerHTML = Object.entries(RECOMENDACIONES).map(([seg, info]) => `
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card h-100 bg-secondary bg-opacity-25 border-secondary shadow-sm">
+            <div class="card-header bg-dark border-secondary d-flex justify-content-between align-items-center">
+              <span class="badge ${info.badge}"><i class="bi ${info.icon} me-1"></i>${seg}</span>
+              <small class="text-secondary">Estrategia FASE 7</small>
+            </div>
+            <div class="card-body">
+              <h6 class="card-title text-info fw-bold mb-3">${info.titulo}</h6>
+              <ul class="list-unstyled mb-0 small text-light">
+                ${info.acciones.map(a => `<li class="mb-2"><i class="bi bi-check2-circle me-1 text-success"></i>${a}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.verModalCliente = function(id) {
+      const c = clientesProcesados.find(x => x.id === id);
+      if (!c) return;
+
+      const recom = RECOMENDACIONES[c.segmento];
+
+      document.getElementById('modalTitle').textContent = `Ficha de ${c.nombre} (#${c.id})`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="row g-2 mb-3">
+          <div class="col-6"><strong>Edad:</strong> ${c.edad} años</div>
+          <div class="col-6"><strong>Compras:</strong> ${c.compras} pedidos</div>
+          <div class="col-6"><strong>Gasto Total:</strong> <span class="text-success fw-bold">${formatEuro(c.gasto)}</span></div>
+          <div class="col-6"><strong>Inactividad:</strong> ${c.diasSinComprar} días</div>
+        </div>
+        <div class="mb-3">
+          <strong>Segmentación:</strong> <span class="badge ${recom.badge}">${c.segmento}</span>
+        </div>
+        <div class="p-3 bg-dark border border-secondary rounded">
+          <h6 class="text-warning fw-bold"><i class="bi bi-lightbulb me-1"></i>${recom.titulo}</h6>
+          <ul class="mb-0 small ps-3">
+            ${recom.acciones.map(a => `<li class="mt-1">${a}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      const myModal = new bootstrap.Modal(document.getElementById('modalCliente'));
+      myModal.show();
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderKPIs();
+      renderTable();
+      renderRecomendaciones();
+
+      document.getElementById('filterButtonsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active', 'btn-info'));
+        btn.classList.add('active');
+        filtroActual = btn.getAttribute('data-filter');
+        renderTable();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        busquedaTexto = e.target.value;
+        renderTable();
+      });
+
+      document.getElementById('btnReload').addEventListener('click', () => {
+        filtroActual = 'ALL';
+        busquedaTexto = '';
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('[data-filter="ALL"]').classList.add('active');
+        renderKPIs();
+        renderTable();
+      });
+    });
+  </script>
 </body>
 </html>

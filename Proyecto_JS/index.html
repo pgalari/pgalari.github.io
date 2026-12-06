@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROYECTO JAVASCRIPT - Analizador de Clientes V1</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dark text-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-bold text-primary fs-4 d-flex align-items-center gap-2" href="#">
+        <i class="bi bi-cpu-fill fs-3 text-warning"></i>
+        <span>PROYECTO JAVASCRIPT</span>
+      </a>
+      <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">V1 - Auditoría & AI Segmentation</span>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4 py-4">
+
+    <!-- KPI Summary Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-2 col-6">
+        <div class="card p-3 border-start border-primary border-4 shadow-sm h-100">
+          <span class="text-muted small fw-bold text-uppercase">Total Clientes</span>
+          <h3 class="mb-0 fw-bold mt-1 text-primary" id="kpi-total">50</h3>
+          <small class="text-success"><i class="bi bi-check-circle-fill"></i> 100% Validados</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card p-3 border-start border-success border-4 shadow-sm h-100">
+          <span class="text-muted small fw-bold text-uppercase">Gasto Total Acumulado</span>
+          <h3 class="mb-0 fw-bold mt-1 text-success" id="kpi-gasto-total">0 €</h3>
+          <small class="text-muted" id="kpi-gasto-max-min">Max: - | Min: -</small>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="card p-3 border-start border-info border-4 shadow-sm h-100">
+          <span class="text-muted small fw-bold text-uppercase">Gasto Medio / Cliente</span>
+          <h3 class="mb-0 fw-bold mt-1 text-info" id="kpi-gasto-medio">0 €</h3>
+          <small class="text-info"><i class="bi bi-graph-up"></i> Promedio Cartera</small>
+        </div>
+      </div>
+      <div class="col-md-2 col-6">
+        <div class="card p-3 border-start border-warning border-4 shadow-sm h-100">
+          <span class="text-muted small fw-bold text-uppercase">Compras Medias</span>
+          <h3 class="mb-0 fw-bold mt-1 text-warning" id="kpi-compras-medias">0</h3>
+          <small class="text-muted">Pedidos por cliente</small>
+        </div>
+      </div>
+      <div class="col-md-2 col-12">
+        <div class="card p-3 border-start border-danger border-4 shadow-sm h-100">
+          <span class="text-muted small fw-bold text-uppercase">Inactividad Media</span>
+          <h3 class="mb-0 fw-bold mt-1 text-danger" id="kpi-inactividad">0 d</h3>
+          <small class="text-muted">Días promedio</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segment Breakdown Chips -->
+    <div class="card p-3 mb-4 bg-secondary bg-opacity-10 border-0">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span class="fw-bold text-uppercase small text-muted"><i class="bi bi-pie-chart-fill me-1"></i> Segmentación de Cartera:</span>
+        <div class="d-flex flex-wrap gap-2" id="segment-chips">
+          <span class="badge badge-premium px-3 py-2"><i class="bi bi-star-fill me-1"></i> Premium: <strong id="cnt-premium">0</strong></span>
+          <span class="badge badge-activo px-3 py-2"><i class="bi bi-lightning-charge-fill me-1"></i> Activo: <strong id="cnt-activo">0</strong></span>
+          <span class="badge badge-ocasional px-3 py-2"><i class="bi bi-cart-fill me-1"></i> Ocasional: <strong id="cnt-ocasional">0</strong></span>
+          <span class="badge badge-riesgo px-3 py-2"><i class="bi bi-exclamation-triangle-fill me-1"></i> Riesgo: <strong id="cnt-riesgo">0</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls & Filters -->
+    <div class="card p-3 mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <div class="input-group">
+            <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="input-search" class="form-control bg-dark text-light border-secondary" placeholder="Buscar cliente por nombre...">
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="d-flex flex-wrap gap-2 justify-content-md-end" id="filter-buttons">
+            <button class="btn btn-outline-light active filter-btn" data-filter="all">Todos (50)</button>
+            <button class="btn btn-outline-warning filter-btn" data-filter="PREMIUM">⭐ Premium</button>
+            <button class="btn btn-outline-success filter-btn" data-filter="ACTIVO">⚡ Activos</button>
+            <button class="btn btn-outline-info filter-btn" data-filter="OCASIONAL">🛒 Ocasionales</button>
+            <button class="btn btn-outline-danger filter-btn" data-filter="RIESGO">🚨 Riesgo</button>
+            <button class="btn btn-outline-primary filter-btn" data-filter="supMedia">📈 > Media Gasto</button>
+            <button class="btn btn-outline-light text-warning filter-btn" data-filter="top5">🏆 TOP 5</button>
+            <button class="btn btn-outline-light text-danger filter-btn" data-filter="inactivos">⏳ Inactivos (>60d)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark border-secondary d-flex justify-content-between align-items-center py-3 px-4">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-table me-2 text-primary"></i> Cartera de Clientes Auditada</h5>
+        <span class="text-muted small" id="lbl-records">Mostrando 50 clientes</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle mb-0">
+          <thead>
+            <tr class="text-uppercase small text-muted border-bottom border-secondary">
+              <th class="ps-4">ID</th>
+              <th>Cliente</th>
+              <th>Edad</th>
+              <th>Compras</th>
+              <th>Gasto Acumulado</th>
+              <th>Inactividad</th>
+              <th>Segmento</th>
+              <th class="text-end pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body">
+            <!-- Rows injected by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recommendations Section -->
+    <div class="row g-4 mt-2">
+      <div class="col-12"><h4 class="fw-bold mb-0 text-primary"><i class="bi bi-briefcase-fill me-2"></i> FASE 7 - Plan de Recomendaciones Comerciales</h4></div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3 border-top border-warning border-4">
+          <h5 class="fw-bold text-warning mb-2"><i class="bi bi-star-fill me-1"></i> PREMIUM</h5>
+          <h6 class="fw-bold small text-light">Fidelización VIP</h6>
+          <ul class="small ps-3 text-muted mb-0">
+            <li>Gestor de cuenta exclusivo.</li>
+            <li>Acceso anticipado a lanzamientos.</li>
+            <li>Puntos VIP multiplicados.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3 border-top border-success border-4">
+          <h5 class="fw-bold text-success mb-2"><i class="bi bi-lightning-charge-fill me-1"></i> ACTIVO</h5>
+          <h6 class="fw-bold small text-light">Venta Cruzada</h6>
+          <ul class="small ps-3 text-muted mb-0">
+            <li>Recomendaciones cross-selling.</li>
+            <li>Descuentos por volumen.</li>
+            <li>Suscripciones de fidelidad.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3 border-top border-info border-4">
+          <h5 class="fw-bold text-info mb-2"><i class="bi bi-cart-fill me-1"></i> OCASIONAL</h5>
+          <h6 class="fw-bold small text-light">Conversión & Activación</h6>
+          <ul class="small ps-3 text-muted mb-0">
+            <li>Cupones 2ª compra.</li>
+            <li>Emailing superventas.</li>
+            <li>Envío gratis por tiempo lim.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 p-3 border-top border-danger border-4">
+          <h5 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i> RIESGO</h5>
+          <h6 class="fw-bold small text-light">Retención (Win-Back)</h6>
+          <ul class="small ps-3 text-muted mb-0">
+            <li>Campaña reactivación urgente.</li>
+            <li>Encuesta de satisfacción.</li>
+            <li>Llamada comercial personalizada.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal for Ficha del Cliente (Bootstrap 5 + Native Fallback) -->
+  <div class="modal fade" id="modalCliente" tabindex="-1" aria-labelledby="modalClienteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-header-title fw-bold modal-title" id="modalClienteLabel">
+            <i class="bi bi-person-badge-fill text-primary me-2"></i>
+            Ficha del Cliente
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="closeModalDirect()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="text-center mb-4">
+            <div class="display-6 fw-bold text-light" id="m-nombre">Carlos Mendoza</div>
+            <span class="badge px-3 py-2 fs-6 mt-1" id="m-badge">PREMIUM</span>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6">
+              <div class="p-3 rounded bg-dark border border-secondary text-center">
+                <span class="small text-muted text-uppercase d-block">ID Cliente</span>
+                <strong class="fs-4 text-primary" id="m-id">#1</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded bg-dark border border-secondary text-center">
+                <span class="small text-muted text-uppercase d-block">Edad</span>
+                <strong class="fs-4 text-light" id="m-edad">42 años</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded bg-dark border border-secondary text-center">
+                <span class="small text-muted text-uppercase d-block">Gasto Total</span>
+                <strong class="fs-4 text-success" id="m-gasto">2.080,50 €</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-3 rounded bg-dark border border-secondary text-center">
+                <span class="small text-muted text-uppercase d-block">Compras</span>
+                <strong class="fs-4 text-warning" id="m-compras">17 pedidos</strong>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="p-3 rounded bg-dark border border-secondary text-center">
+                <span class="small text-muted text-uppercase d-block">Días Sin Comprar</span>
+                <strong class="fs-4 text-danger" id="m-inactividad">12 días</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card p-3 bg-dark border-secondary">
+            <h6 class="fw-bold text-primary mb-2"><i class="bi bi-lightbulb-fill me-1"></i> Recomendación Comercial Asignada:</h6>
+            <h6 class="fw-bold text-light" id="m-rec-titulo">Estrategia VIP</h6>
+            <ul class="small ps-3 text-muted mb-0" id="m-rec-list">
+              <li>Asignar gestor de cuenta.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary w-100" data-bs-dismiss="modal" onclick="closeModalDirect()">Cerrar Ficha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Embedded Dataset - 50 valid clients
+    const dataset = [{"id": 1, "nombre": "Carlos Mendoza", "edad": 42, "compras": 17, "gasto": 2080.5, "diasSinComprar": 12}, {"id": 2, "nombre": "Ana Sofía Gómez", "edad": 29, "compras": 19, "gasto": 2361.0, "diasSinComprar": 5}, {"id": 3, "nombre": "Javier Hernández", "edad": 35, "compras": 21, "gasto": 2641.5, "diasSinComprar": 18}, {"id": 4, "nombre": "Laura Ramos", "edad": 48, "compras": 23, "gasto": 2922.0, "diasSinComprar": 8}, {"id": 5, "nombre": "Miguel Ángel Torres", "edad": 31, "compras": 25, "gasto": 3202.5, "diasSinComprar": 3}, {"id": 6, "nombre": "Elena Beltrán", "edad": 54, "compras": 27, "gasto": 3483.0, "diasSinComprar": 15}, {"id": 7, "nombre": "Fernando Castillo", "edad": 39, "compras": 29, "gasto": 3763.5, "diasSinComprar": 2}, {"id": 8, "nombre": "Isabel Morales", "edad": 26, "compras": 31, "gasto": 4044.0, "diasSinComprar": 9}, {"id": 9, "nombre": "Roberto Vargas", "edad": 45, "compras": 33, "gasto": 4324.5, "diasSinComprar": 1}, {"id": 10, "nombre": "Patricia Aguilar", "edad": 50, "compras": 35, "gasto": 4605.0, "diasSinComprar": 7}, {"id": 11, "nombre": "Gabriel Ruiz", "edad": 22, "compras": 8, "gasto": 650.0, "diasSinComprar": 14}, {"id": 12, "nombre": "Carmen Navarro", "edad": 37, "compras": 10, "gasto": 890.0, "diasSinComprar": 22}, {"id": 13, "nombre": "Diego Jiménez", "edad": 41, "compras": 12, "gasto": 1120.0, "diasSinComprar": 19}, {"id": 14, "nombre": "Sofia Domínguez", "edad": 30, "compras": 9, "gasto": 780.0, "diasSinComprar": 28}, {"id": 15, "nombre": "Alejandro Gil", "edad": 33, "compras": 11, "gasto": 990.0, "diasSinComprar": 10}, {"id": 16, "nombre": "Marta Serrano", "edad": 27, "compras": 14, "gasto": 1250.0, "diasSinComprar": 15}, {"id": 17, "nombre": "Raúl Blanco", "edad": 46, "compras": 7, "gasto": 580.0, "diasSinComprar": 35}, {"id": 18, "nombre": "Lucía Molina", "edad": 25, "compras": 15, "gasto": 1340.0, "diasSinComprar": 8}, {"id": 19, "nombre": "Adrián Delgado", "edad": 38, "compras": 13, "gasto": 1180.0, "diasSinComprar": 20}, {"id": 20, "nombre": "Paula Morales", "edad": 43, "compras": 12, "gasto": 1500.0, "diasSinComprar": 11}, {"id": 21, "nombre": "Gonzalo Ortiz", "edad": 36, "compras": 6, "gasto": 510.0, "diasSinComprar": 40}, {"id": 22, "nombre": "Silvia Rubio", "edad": 28, "compras": 13, "gasto": 1510.0, "diasSinComprar": 16}, {"id": 23, "nombre": "Hugo Vidal", "edad": 32, "compras": 14, "gasto": 1555.0, "diasSinComprar": 25}, {"id": 24, "nombre": "Natalia Marín", "edad": 24, "compras": 7, "gasto": 1600.0, "diasSinComprar": 30}, {"id": 25, "nombre": "Óscar Reyes", "edad": 49, "compras": 8, "gasto": 1645.0, "diasSinComprar": 18}, {"id": 26, "nombre": "Alicia Campos", "edad": 34, "compras": 4, "gasto": 420.0, "diasSinComprar": 21}, {"id": 27, "nombre": "David Lorenzo", "edad": 21, "compras": 2, "gasto": 180.0, "diasSinComprar": 45}, {"id": 28, "nombre": "Sonia Vega", "edad": 52, "compras": 5, "gasto": 480.0, "diasSinComprar": 12}, {"id": 29, "nombre": "Jorge Fuentes", "edad": 40, "compras": 3, "gasto": 290.0, "diasSinComprar": 50}, {"id": 30, "nombre": "Eva Díez", "edad": 29, "compras": 5, "gasto": 410.0, "diasSinComprar": 17}, {"id": 31, "nombre": "Manuel Caballero", "edad": 44, "compras": 4, "gasto": 360.0, "diasSinComprar": 33}, {"id": 32, "nombre": "Irene Nieto", "edad": 31, "compras": 3, "gasto": 240.0, "diasSinComprar": 29}, {"id": 33, "nombre": "Rubén Pascual", "edad": 23, "compras": 2, "gasto": 195.0, "diasSinComprar": 14}, {"id": 34, "nombre": "Cristina Herrero", "edad": 37, "compras": 5, "gasto": 470.0, "diasSinComprar": 22}, {"id": 35, "nombre": "Alberto Montero", "edad": 47, "compras": 4, "gasto": 380.0, "diasSinComprar": 38}, {"id": 36, "nombre": "Rosa Maria Prieto", "edad": 55, "compras": 1, "gasto": 150.0, "diasSinComprar": 55}, {"id": 37, "nombre": "Enrique Hidalgo", "edad": 28, "compras": 3, "gasto": 275.0, "diasSinComprar": 19}, {"id": 38, "nombre": "Lorena Crespo", "edad": 33, "compras": 4, "gasto": 357.0, "diasSinComprar": 42}, {"id": 39, "nombre": "Marcos Reyes", "edad": 45, "compras": 6, "gasto": 563.0, "diasSinComprar": 61}, {"id": 40, "nombre": "Lorena Caballero", "edad": 39, "compras": 7, "gasto": 575.0, "diasSinComprar": 63}, {"id": 41, "nombre": "Esteban Pastor", "edad": 51, "compras": 11, "gasto": 1380.0, "diasSinComprar": 73}, {"id": 42, "nombre": "Yolanda Roman", "edad": 43, "compras": 12, "gasto": 1410.0, "diasSinComprar": 81}, {"id": 43, "nombre": "Felipe Arias", "edad": 38, "compras": 13, "gasto": 1440.0, "diasSinComprar": 89}, {"id": 44, "nombre": "Gema Bravo", "edad": 30, "compras": 14, "gasto": 1470.0, "diasSinComprar": 97}, {"id": 45, "nombre": "Ignacio Sanz", "edad": 47, "compras": 15, "gasto": 1500.0, "diasSinComprar": 105}, {"id": 46, "nombre": "Teresa Parejo", "edad": 34, "compras": 16, "gasto": 1530.0, "diasSinComprar": 113}, {"id": 47, "nombre": "Rafaela Benítez", "edad": 58, "compras": 17, "gasto": 1560.0, "diasSinComprar": 121}, {"id": 48, "nombre": "Héctor Soler", "edad": 40, "compras": 18, "gasto": 1590.0, "diasSinComprar": 129}, {"id": 49, "nombre": "Clara Esteban", "edad": 29, "compras": 19, "gasto": 1620.0, "diasSinComprar": 137}, {"id": 50, "nombre": "Tomás Crespo", "edad": 53, "compras": 20, "gasto": 1650.0, "diasSinComprar": 145}];
+
+    const SEGMENTOS = { PREMIUM: 'PREMIUM', ACTIVO: 'ACTIVO', OCASIONAL: 'OCASIONAL', RIESGO: 'RIESGO' };
+
+    function clasificar(c) {
+      if (c.diasSinComprar > 60) return SEGMENTOS.RIESGO;
+      if (c.gasto >= 1500 || c.compras >= 15) return SEGMENTOS.PREMIUM;
+      if (c.gasto >= 500 || c.compras >= 6) return SEGMENTOS.ACTIVO;
+      return SEGMENTOS.OCASIONAL;
+    }
+
+    const RECOMENDACIONES = {
+      PREMIUM: { titulo: 'Estrategia de Fidelización VIP', acciones: ['Asignar gestor de cuenta personalizado.', 'Acceso anticipado a lanzamientos.', 'Invitaciones a eventos VIP.'] },
+      ACTIVO: { titulo: 'Estrategia de Venta Cruzada', acciones: ['Recomendaciones cross-selling.', 'Descuentos escalonados por volumen.', 'Promover suscripciones de fidelidad.'] },
+      OCASIONAL: { titulo: 'Estrategia de Conversión & Activación', acciones: ['Cupones descuento en 2ª compra.', 'Email marketing superventas.', 'Envío gratis por tiempo limitado.'] },
+      RIESGO: { titulo: 'Estrategia Urgente de Retención', acciones: ['Campaña agresiva de reactivación ("¡Te echamos de menos!").', 'Encuesta rápida de satisfacción.', 'Llamada telefónica a clientes clave.'] }
+    };
+
+    let clientes = dataset.map(c => ({ ...c, segmento: clasificar(c) }));
+    let currentFilter = 'all';
+
+    function calcularStats(data) {
+      const n = data.length;
+      if (n === 0) return {};
+      const gastoTotal = data.reduce((a, c) => a + c.gasto, 0);
+      const gastoMedio = gastoTotal / n;
+      const cMax = data.reduce((max, c) => c.gasto > max.gasto ? c : max, data[0]);
+      const cMin = data.reduce((min, c) => c.gasto < min.gasto ? c : min, data[0]);
+      const comprasTotales = data.reduce((a, c) => a + c.compras, 0);
+      const inactividadMedia = data.reduce((a, c) => a + c.diasSinComprar, 0) / n;
+      return {
+        n,
+        gastoTotal,
+        gastoMedio,
+        gastoMax: cMax.gasto,
+        nameMax: cMax.nombre,
+        gastoMin: cMin.gasto,
+        nameMin: cMin.nombre,
+        comprasMedias: comprasTotales / n,
+        inactividadMedia
+      };
+    }
+
+    function renderKPIs() {
+      const stats = calcularStats(clientes);
+      document.getElementById('kpi-total').textContent = stats.n;
+      document.getElementById('kpi-gasto-total').textContent = stats.gastoTotal.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+      document.getElementById('kpi-gasto-medio').textContent = stats.gastoMedio.toFixed(2) + ' €';
+      document.getElementById('kpi-gasto-max-min').textContent = `Max: ${stats.gastoMax} € | Min: ${stats.gastoMin} €`;
+      document.getElementById('kpi-compras-medias').textContent = stats.comprasMedias.toFixed(1);
+      document.getElementById('kpi-inactividad').textContent = stats.inactividadMedia.toFixed(1) + ' d';
+
+      document.getElementById('cnt-premium').textContent = clientes.filter(c => c.segmento === 'PREMIUM').length;
+      document.getElementById('cnt-activo').textContent = clientes.filter(c => c.segmento === 'ACTIVO').length;
+      document.getElementById('cnt-ocasional').textContent = clientes.filter(c => c.segmento === 'OCASIONAL').length;
+      document.getElementById('cnt-riesgo').textContent = clientes.filter(c => c.segmento === 'RIESGO').length;
+    }
+
+    function getBadgeClass(seg) {
+      switch(seg) {
+        case 'PREMIUM': return 'badge-premium';
+        case 'ACTIVO': return 'badge-activo';
+        case 'OCASIONAL': return 'badge-ocasional';
+        case 'RIESGO': return 'badge-riesgo';
+        default: return 'bg-secondary';
+      }
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('tbl-body');
+      tbody.innerHTML = '';
+      document.getElementById('lbl-records').textContent = `Mostrando ${data.length} de ${clientes.length} clientes`;
+
+      if (data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No se encontraron clientes con este filtro.</td></tr>';
+        return;
+      }
+
+      data.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.style.cursor = 'pointer';
+        tr.onclick = (e) => {
+          if (!e.target.closest('button')) showModalCliente(c.id);
+        };
+        tr.innerHTML = `
+          <td class="ps-4 fw-bold text-muted">#${c.id}</td>
+          <td class="fw-bold text-light">${c.nombre}</td>
+          <td>${c.edad} a</td>
+          <td>${c.compras} ped</td>
+          <td class="fw-bold text-success">${c.gasto.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €</td>
+          <td><span class="${c.diasSinComprar > 60 ? 'text-danger fw-bold' : 'text-muted'}">${c.diasSinComprar} días</span></td>
+          <td><span class="badge ${getBadgeClass(c.segmento)} px-2 py-1">${c.segmento}</span></td>
+          <td class="text-end pe-4">
+            <button class="btn btn-sm btn-outline-primary px-3" onclick="showModalCliente(${c.id})">
+              <i class="bi bi-eye-fill me-1"></i> Ver Ficha
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterData() {
+      const search = document.getElementById('input-search').value.toLowerCase();
+      let result = [...clientes];
+
+      const stats = calcularStats(clientes);
+
+      if (currentFilter === 'PREMIUM') result = result.filter(c => c.segmento === 'PREMIUM');
+      else if (currentFilter === 'ACTIVO') result = result.filter(c => c.segmento === 'ACTIVO');
+      else if (currentFilter === 'OCASIONAL') result = result.filter(c => c.segmento === 'OCASIONAL');
+      else if (currentFilter === 'RIESGO') result = result.filter(c => c.segmento === 'RIESGO');
+      else if (currentFilter === 'supMedia') result = result.filter(c => c.gasto > stats.gastoMedio);
+      else if (currentFilter === 'top5') result = [...result].sort((a,b) => b.gasto - a.gasto).slice(0, 5);
+      else if (currentFilter === 'inactivos') result = result.filter(c => c.diasSinComprar > 60);
+
+      if (search) {
+        result = result.filter(c => c.nombre.toLowerCase().includes(search));
+      }
+
+      renderTable(result);
+    }
+
+    // Modal Display Function (BS5 + Direct Fallback)
+    function showModalCliente(id) {
+      const c = clientes.find(item => item.id === id);
+      if (!c) return;
+
+      document.getElementById('m-nombre').textContent = c.nombre;
+      document.getElementById('m-id').textContent = '#' + c.id;
+      document.getElementById('m-edad').textContent = c.edad + ' años';
+      document.getElementById('m-gasto').textContent = c.gasto.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+      document.getElementById('m-compras').textContent = c.compras + ' pedidos';
+      document.getElementById('m-inactividad').textContent = c.diasSinComprar + ' días';
+
+      const badge = document.getElementById('m-badge');
+      badge.textContent = c.segmento;
+      badge.className = `badge px-3 py-2 fs-6 mt-1 ${getBadgeClass(c.segmento)}`;
+
+      const rec = RECOMENDACIONES[c.segmento] || { titulo: 'Estrategia General', acciones: ['Seguimiento habitual.'] };
+      document.getElementById('m-rec-titulo').textContent = rec.titulo;
+
+      const ul = document.getElementById('m-rec-list');
+      ul.innerHTML = rec.acciones.map(a => `<li>${a}</li>`).join('');
+
+      const modalEl = document.getElementById('modalCliente');
+      if (window.bootstrap && window.bootstrap.Modal) {
+        const bsModal = bootstrap.Modal.getOrCreateInstance(modalEl);
+        bsModal.show();
+      } else {
+        modalEl.style.display = 'block';
+        modalEl.classList.add('show');
+        modalEl.removeAttribute('aria-hidden');
+      }
+    }
+
+    function closeModalDirect() {
+      const modalEl = document.getElementById('modalCliente');
+      if (window.bootstrap && window.bootstrap.Modal) {
+        const bsModal = bootstrap.Modal.getInstance(modalEl);
+        if (bsModal) bsModal.hide();
+      }
+      modalEl.style.display = 'none';
+      modalEl.classList.remove('show');
+      modalEl.setAttribute('aria-hidden', 'true');
+    }
+
+    // Event Listeners Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      renderKPIs();
+      renderTable(clientes);
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          filterData();
+        });
+      });
+
+      document.getElementById('input-search').addEventListener('input', filterData);
+    });
+  </script>
+</body>
+</html>

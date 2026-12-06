@@ -1,0 +1,33 @@
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.card {
+  border-radius: 12px;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.table-dark {
+  --bs-table-bg: #1e293b;
+  --bs-table-hover-bg: #334155;
+  color: #f8fafc;
+}
+
+.badge-premium { background-color: #f59e0b; color: #000; font-weight: 600; }
+.badge-activo { background-color: #10b981; color: #fff; font-weight: 600; }
+.badge-ocasional { background-color: #06b6d4; color: #fff; font-weight: 600; }
+.badge-riesgo { background-color: #ef4444; color: #fff; font-weight: 600; }
+
+.modal-content {
+  background-color: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+}
+
+.modal-header, .modal-footer {
+  border-color: #334155;
+}
